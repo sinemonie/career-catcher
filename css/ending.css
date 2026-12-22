@@ -1,0 +1,95 @@
+/* title menu: layout tweaks on top of .title-menu and .menu-btn in style.css */
+.title-menu #startBtn{ margin:0; animation:none; }
+.confirming .title-badges,.confirming .title-sub{ display:none; }
+.title-menu .menu-note{ font-size:var(--f8,8px); line-height:1.7; max-width:30em; margin:0 0 6px; color:#fbfbf7; }
+@media (max-width:374px){ .title-badges{ margin:8px 0 0; } .title-sub{ display:none; } }
+
+/* sound toggle on the console shell */
+#soundBtn{
+  margin-left:auto; padding:7px 0 7px 10px; background:none; border:0; cursor:pointer;
+  font:8px/1.2 'Press Start 2P', ui-monospace, monospace; color:#2B2D2F;
+}
+#soundBtn::before{ content:""; display:inline-block; width:6px; height:6px; margin-right:6px; background:#7d807b; }
+#soundBtn[data-on="true"]::before{ background:#2f8a44; }
+#soundBtn:focus-visible{ outline:2px solid #1d2330; outline-offset:2px; }
+
+/* Career summary: a paper page filling the screen. Sized in em, so it grows with the canvas
+   (--s, from style.css) but slower than the pixel art, to keep more of the page in view. */
+#ending-overlay{
+  position:absolute; inset:0; z-index:22; display:flex; flex-direction:column; text-align:left;
+  background:#fbfbf7; color:#1d2330; font-size:max(8px,calc(6.5px * var(--s,1))); line-height:1.9;
+  container-type:inline-size;
+}
+.end-head{ display:flex; align-items:stretch; justify-content:space-between; background:#1d2330; color:#ffcf4a; flex:none; }
+.end-head h2{ margin:0; padding:0 0 0 10px; font-size:1em; font-weight:400; line-height:32px; white-space:nowrap; }
+.end-head .end-close{ padding:0 12px; border:0; background:none; color:#fbfbf7; font:inherit; line-height:32px; white-space:nowrap; cursor:pointer; }
+.end-head .end-close b{ font-weight:400; color:#ffcf4a; }
+#ending-overlay :focus-visible{ outline:2px solid #1d2330; outline-offset:2px; }
+#ending-overlay .end-head :focus-visible{ outline-color:#ffcf4a; outline-offset:-4px; }
+.end-scroll{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; padding:12px 13px 16px 10px; scrollbar-width:thin; scrollbar-color:#4f5a70 transparent; user-select:text; -webkit-user-select:text; }
+#ending-overlay .end-scroll:focus-visible{ outline:none; }
+.end-scroll p,.end-scroll h3,.end-scroll h4,.end-scroll ul,.end-scroll dl,.end-scroll dd{ margin:0; padding:0; font-size:1em; font-weight:400; }
+.end-scroll canvas{ image-rendering:pixelated; }
+.end-tag{ display:inline-block; padding:0 .6em; background:#ffcf4a; border:2px solid #1d2330; font-size:max(8px,.8em); line-height:1.6; white-space:nowrap; }
+.end-now{ display:flex; align-items:flex-start; gap:1em; }
+.end-now .end-tag{ flex:none; }
+.end-scroll .end-stats{ display:flex; flex-wrap:wrap; gap:4px 2em; margin-top:.8em; }
+.end-stats div{ display:flex; align-items:center; gap:.8em; }
+.end-stats dt{ color:#4f5a70; }
+.end-stars{ display:flex; gap:3px; }
+.end-stars canvas{ width:9px; height:9px; }
+
+.end-scroll .end-region{ display:flex; align-items:center; gap:1em; margin:1.6em 0 1.2em; color:#4f5a70; text-transform:uppercase; }
+.end-region::after{ content:""; flex:1; height:2px; background:#c9d0dc; }
+.end-office{ position:relative; padding:0 0 1.8em 24px; }
+.end-office::before{ content:""; position:absolute; left:6px; top:2px; bottom:-2px; width:4px; background:var(--acc); }
+.end-icon{ position:absolute; left:0; top:0; width:16px; height:16px; background:#fbfbf7; }
+.end-icon canvas{ display:block; width:100%; height:100%; }
+.end-scroll h4{ font-size:1.25em; line-height:16px; }
+.end-scroll h4 .end-tag{ margin-left:.6em; }
+.end-scroll .end-role{ margin-top:.5em; }
+.end-role>span{ display:block; }
+.end-step{ position:relative; padding-left:1.5em; }
+.end-step i{ position:absolute; left:1px; top:calc(.95em - 4px); width:5px; height:8px; background:#1d2330; clip-path:polygon(0 0,100% 50%,0 100%); }
+.end-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.end-scroll .end-office ul{ list-style:none; margin-top:.8em; color:#3b4457; }
+.end-office li{ position:relative; padding-left:1.5em; margin-top:.8em; }
+.end-office li::before{ content:""; position:absolute; left:0; top:calc(.95em - 4px); width:6px; height:6px; background:var(--acc); border:1px solid #1d2330; }
+.end-links{ display:flex; flex-wrap:wrap; gap:8px; }
+.end-links a{ padding:8px 12px; border:3px solid #1d2330; background:#ffcf4a; color:#1d2330; text-decoration:none; }
+.end-links a:hover{ background:#fff0a8; }
+.end-done{ margin-top:1.8em; }
+.end-more{ position:absolute; right:2px; bottom:5px; pointer-events:none; }
+.end-more canvas{ display:block; width:9px; height:6px; image-rendering:pixelated; }
+
+@container (min-width:400px){
+  .end-scroll{ padding:16px 26px 22px 18px; }
+  .end-office{ padding-left:46px; }
+  .end-office::before{ left:14px; }
+  .end-icon{ width:32px; height:32px; }
+  .end-scroll h4{ font-size:1.4em; line-height:22px; }
+  .end-stars canvas{ width:18px; height:18px; }
+  .end-more{ right:4px; }
+  .end-more canvas{ width:18px; height:12px; }
+}
+
+/* game complete: a box over the Gold Fields */
+#finish-overlay{ padding:6px; background:rgba(20,24,36,.6); }
+.fin-box{ width:100%; max-width:calc(344px * var(--s,1)); padding:calc(14px * var(--s,1)) calc(16px * var(--s,1)); font-size:var(--f8); line-height:1.8; }
+.fin-box:focus{ outline:none; }
+.fin-box h2,.fin-box p{ margin:0 0 calc(9px * var(--s,1)); font-size:1em; font-weight:400; }
+.fin-box h2{ font-size:var(--f10); line-height:1.3; }
+.fin-score b{ font-weight:400; padding:.2em .6em; background:#ffcf4a; }
+.fin-links,.fin-actions{ display:flex; flex-wrap:wrap; gap:6px; }
+.fin-links{ margin-bottom:6px; }
+.fin-links:empty{ display:none; }
+#finish-overlay .menu-btn{ flex:1 1 auto; padding:6px 10px 6px 24px; text-transform:uppercase; text-align:center; text-decoration:none; display:flex; align-items:center; justify-content:center; }
+#finish-overlay .fin-link:not(.selected){ background:#1d4fb8; color:#fff; }
+#finish-overlay .fin-link:not(.selected):hover{ background:#2a63d8; }
+/* smallest phones: use the full width so the buttons still sit side by side */
+@media (max-width:374px),(max-height:500px) and (max-width:620px){
+  .fin-box{ max-width:none; padding:9px 10px; line-height:1.6; }
+  #finish-overlay .menu-btn{ padding:6px 6px 6px 20px; }
+  #finish-overlay .menu-btn::before{ left:7px; }
+}
+@media (max-height:500px) and (max-width:620px){ .fin-note{ display:none; } }
