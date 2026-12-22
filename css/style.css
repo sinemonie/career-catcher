@@ -103,6 +103,7 @@ canvas.crisp{ image-rendering:crisp-edges; image-rendering:pixelated; }
   background:#b23344; color:#fff; font-size:12px; box-shadow:0 4px 0 #6e1f2b;
 }
 #btnA{ transform:translateY(-14px); } #btnB{ transform:translateY(10px); }
+.ab-btn{ padding:.14em 0 0 .14em; }   /* the pixel font leaves a blank strip right of and below each letter */
 .ab-btn:active{ background:#8f2636; box-shadow:0 1px 0 #6e1f2b; }
 
 .startselect{ grid-area:ss; display:flex; justify-content:center; gap:8px; }
