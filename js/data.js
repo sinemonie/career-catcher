@@ -10,7 +10,9 @@
    ============================================================ */
 /* Contact links shown at the end of the career summary. Leave empty to hide the section.
    Format:  { label:"LinkedIn", url:"https://..." },  { label:"Email", url:"mailto:..." }  */
-const CONTACT_LINKS=[];
+const CONTACT_LINKS=[
+  { label:"LinkedIn", url:"https://www.linkedin.com/in/simonechengchen/" }
+];
 /* npcs: who stands in the office. x,y must be a '.' floor tile that blocks nothing; look picks the sprite in npcs.js. */
 const zones=[
  { key:"growthink", catchGem:2, name:"Growthink", accent:"#8FD35C", accentDark:"#4C8C4A", building:"cottage", bw:2.0, worldX:5,
