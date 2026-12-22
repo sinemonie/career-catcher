@@ -44,11 +44,11 @@ function drawHero(cx,feetY){
 }
 function heroEntity(ents){ const rp=renderPos(); const feet=rp.y*TILE+29; ents.push({k:feet,d:()=>drawHero((rp.x+.5)*TILE,feet)}); }
 function drawLabel(text,cx,y,locked){
-  ctx.font="8px "+FONT; ctx.textAlign="left";
+  ctx.font="12px "+FONT; ctx.textAlign="left";
   const tw=Math.ceil(ctx.measureText(text).width), w=tw+10+(locked?12:0), x=Math.round(clamp(cx-w/2,cam.x+4,cam.x+VIEW_W-w-4));
-  ctx.fillStyle="rgba(20,24,36,.88)"; ctx.fillRect(x,Math.round(y),w,14);
-  if(locked) blit(SPR.lock,x+4,Math.round(y)+3,1);
-  ctx.fillStyle=locked?"#aab3c2":"#ffffff"; ctx.fillText(text,x+5+(locked?12:0),Math.round(y)+11);
+  ctx.fillStyle="rgba(20,24,36,.88)"; ctx.fillRect(x,Math.round(y),w,18);
+  if(locked) blit(SPR.lock,x+4,Math.round(y)+5,1);
+  ctx.fillStyle=locked?"#aab3c2":"#ffffff"; ctx.fillText(text,x+5+(locked?12:0),Math.round(y)+15);
 }
 
 /* one piece from the furniture sheet, at x,y (drawFB: standing on bottom) */
@@ -56,7 +56,7 @@ const FURN_IMG=loadImgs({sheet:FURN.src}).sheet;
 function drawF(name,x,y,scale){ const [sx,sy,w,h]=FURN.at[name], s=scale||1/RES; if(isReady(FURN_IMG)) ctx.drawImage(FURN_IMG,sx,sy,w,h,Math.round(x),Math.round(y),w*s,h*s); }
 function drawFB(name,x,bottom){ drawF(name,x,bottom-FURN.at[name][3]/RES); }
 const GUARD_LOOK=["guard_green","guard_orange","guard_indigo","guard_blue"];
-const labelY=z=>Math.max(20,z._top-16);   // leaves room for the objective arrow under the top edge
+const labelY=z=>Math.max(20,z._top-20);   // leaves room for the objective arrow under the top edge
 
 /* ============================================================
    RENDER: overworld

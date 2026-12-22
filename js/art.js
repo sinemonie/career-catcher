@@ -54,10 +54,10 @@ function blitB(s,x,bottom,scale){ scale=scale||2; blit(s,x,bottom-s.height*scale
 
 /* company badge icons (also used as the trophies) */
 function paintIcon(r,disc,key,cx,cy,fg,bg){
-  if(key==="growthink"){ r(cx-4,cy+1,2,3,fg); r(cx-1,cy-1,2,5,fg); r(cx+2,cy-3,2,7,fg); }
-  else if(key==="cprime"){ r(cx-4,cy-4,4,4,fg); r(cx+1,cy-4,4,4,fg); r(cx-4,cy+1,4,4,fg); r(cx+1,cy+1,4,4,fg); }
+  if(key==="growthink"){ r(cx-4,cy+1,2,3,fg); r(cx-1,cy-2,2,6,fg); r(cx+2,cy-4,2,8,fg); }
+  else if(key==="cprime"){ r(cx-4,cy-4,3,3,fg); r(cx+1,cy-4,3,3,fg); r(cx-4,cy+1,3,3,fg); r(cx+1,cy+1,3,3,fg); }
   else if(key==="algolia"){ disc(cx-1,cy-1,3.6,fg); disc(cx-1,cy-1,2.1,bg); r(cx+1,cy+1,2,2,fg); r(cx+2,cy+2,2,2,fg); r(cx+3,cy+3,1,1,fg); }
-  else { for(let i=0;i<7;i++){ const w=i<=3?i+1:7-i; r(cx-2,cy-3+i,w,1,fg); } }
+  else { for(let i=0;i<8;i++) r(cx-2,cy-4+i,i<4?i+1:8-i,1,fg); }
 }
 
 const SPR={};

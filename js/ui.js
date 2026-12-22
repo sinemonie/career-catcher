@@ -51,7 +51,13 @@ function fitConsole(){
   wrap.style.minHeight="";
   const max=Math.max(208,Math.min(832,vw-padX-chromeW,(window.innerHeight-chromeH)*416/288));
   const step=208/(window.devicePixelRatio||1), snap=Math.floor(max/step+.001)*step;
-  const w=snap>=max*.88?snap:Math.floor(max/2)*2, ratio=w*(window.devicePixelRatio||1)/canvas.width;
+  let w=snap>=max*.88?snap:Math.floor(max/2)*2;
+  if(window.matchMedia("(min-width:560px) and (min-height:501px)").matches){   // upright console: it grows with the screen, so measure
+    const fits=n=>{ root.style.setProperty("--cw",n+"px"); wrap.style.minHeight="0"; return wrap.offsetHeight<=window.innerHeight&&con.offsetWidth<=vw-padX; };
+    let big=832; while(big>208&&!fits(big)) big-=4;
+    const even=Math.floor(big/step+.001)*step; w=even>=big*.96?even:big; wrap.style.minHeight="";
+  }
+  const ratio=w*(window.devicePixelRatio||1)/canvas.width;
   root.style.setProperty("--cw",w+"px"); canvas.classList.toggle("crisp",ratio>=1&&Math.abs(ratio-Math.round(ratio))<.01);
 }
 fitConsole();
