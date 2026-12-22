@@ -7,7 +7,7 @@
    ============================================================ */
 const TRACKS={
   journey:{ file:"long-journey", start:.5, loop:.75, len:45.70088 },
-  // bridge: "Travelling the Sky" goes here; until then the West Coast tune carries on over the water
+  bridge:{ file:"traveling-the-sky", start:0.5, loop:0.75, len:70.07431 },
   london:{ file:"lively-city", start:.5, loop:.75, len:64.61608 },
   office:{ file:"wood-forest-town", start:.5, loop:.75, len:118.85268 },
   catch:{ file:"battle-theme-1", start:0, loop:1.8884, len:59.17857 },
@@ -25,7 +25,7 @@ function sceneTrack(){
   if(!state.started) return "journey";
   if(mode==="room") return "office";
   /* the crossing only takes a couple of seconds, so its track starts on one beach and ends past the other */
-  if(P.x>=WATER_X0-2&&P.x<=WATER_X1+2) return TRACKS.bridge?"bridge":P.x<=WATER_X1?"journey":"london";
+  if(P.x>=WATER_X0-2&&P.x<=WATER_X1+2) return "bridge";
   return P.x<WATER_X0?"journey":"london";
 }
 async function loadTrack(name){
@@ -62,6 +62,7 @@ function updateMusic(){
   if(audio.mode!=="all"){ if(music.src) stopMusic(.15); return; }
   const want=sceneTrack();
   if(want!==music.now){ if(music.bufs.has(want)) playTrack(want); else if(music.failed.has(want)){ if(music.src) stopMusic(MUSIC_FADE); } else loadTrack(want); }
+  if(mode==="world"&&state.started&&P.x>=11&&P.x<=44&&!music.bufs.has("bridge")) loadTrack("bridge");   // ready before the short crossing
   if(music.bus&&dlg.open!==music.ducked){ music.ducked=dlg.open; music.bus.gain.setTargetAtTime(dlg.open?MUSIC_DUCK:1,audio.ctx.currentTime,.12); }
 }
 /* silence when the tab or phone is put away */
