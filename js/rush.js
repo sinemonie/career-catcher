@@ -96,7 +96,5 @@ function endRush(){
   track("gold_rush_finished",{score:rush.score,best:rush.best,new_best:rush.newBest}); submitScoreToLeaderboard(rush.score); updateHUD();
 }
 function showRushResult(){
-  rush.nuggets=[];
-  say([{title:"Time!",text:"You grabbed "+rush.score+" gold."+(rush.newBest?" That's a new best!":" Your best is "+rush.best+".")},
-       {title:"Miner",text:"Talk to me again whenever you want another go."}],()=>{ rush.phase="idle"; updateHUD(); });
+  rush.nuggets=[]; rush.phase="idle"; updateHUD(); openFinish();
 }
