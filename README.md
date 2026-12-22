@@ -50,3 +50,5 @@ const CONTACT_LINKS=[
 ## Credits
 
 Buildings, characters, trees and other scenery: [Tiny Swords](https://pixelfrog-assets.itch.io/tiny-swords) by Pixel Frog. Some pieces are recoloured to match each company.
+
+The pack's licence allows use and modification in personal and commercial projects, but not redistributing, reselling or repackaging the assets, even modified. The copies embedded in `js/assets.js` are here only to run this game: please don't extract or reuse them. Get the pack from the link above instead.
