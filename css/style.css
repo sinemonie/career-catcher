@@ -139,7 +139,7 @@ button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .pill{ width:max(72px,calc(66px * var(--s))); }
   .ab-btn{ font-size:calc(11px * var(--s)); }
   #btnA{ transform:translateY(calc(-17px * var(--s))); } #btnB{ transform:translateY(calc(13px * var(--s))); }
-  .startselect{ gap:calc(8px * var(--s)); padding-right:calc(24px * var(--s)); }
+  .startselect{ gap:calc(8px * var(--s)); }
   .speaker{ right:calc(10px * var(--s)); bottom:calc(8px * var(--s)); width:calc(50px * var(--s)); height:calc(34px * var(--s)); }
 }
 /* phones: the shell runs edge to edge so the screen gets the width */
@@ -150,6 +150,7 @@ button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .screen-bezel{ width:100%; border-radius:0 0 18px 0; display:flex; flex-direction:column; align-items:center; }
   .console-controls{ padding:18px 14px 0; }
   h1.title span{ display:none; }
+  .ab-wrap{ padding-bottom:0; }
   .brand,#strip{ padding-left:10px; padding-right:10px; } #console #soundBtn{ right:14px; }
 }
 @media (max-width:559px) and (min-height:501px) and (max-height:600px){
