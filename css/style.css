@@ -8,7 +8,7 @@
 :root{
   --ink:#1d2330; --paper:#fbfbf7; --gold:#ffcf4a; --muted:#4f5a70; --line:#c9d0dc;
   --page:#14171f; --shell:#cacdc8; --shell-d:#9a9c96;
-  --green:#8FD35C; --orange:#F2744B; --blue:#4C8DFF; --pink:#E86FC5;
+  --green:#8FD35C; --orange:#F78B2D; --indigo:#7079FF; --blue:#2F80FF;
   --cw:312px; --s:calc(var(--cw) / 416px);
   --f8:8px;
   --cell:44px; --ab:54px; --pad:8px;
@@ -45,7 +45,7 @@ canvas.crisp{ image-rendering:crisp-edges; image-rendering:pixelated; }
 .brand em{ font-style:normal; }
 .brand b{ font-weight:400; }
 .brand b:nth-child(1){ color:var(--green); } .brand b:nth-child(2){ color:var(--orange); }
-.brand b:nth-child(3){ color:#6aa0ff; } .brand b:nth-child(4){ color:var(--pink); } .brand b:nth-child(5){ color:var(--gold); }
+.brand b:nth-child(3){ color:var(--indigo); } .brand b:nth-child(4){ color:var(--blue); } .brand b:nth-child(5){ color:var(--gold); }
 /* the sound toggle (built in audio.js): small to look at, 40px to press */
 #console #soundBtn{ position:absolute; right:0; top:-2px; z-index:2; height:40px; margin:0; padding:0 0 10px 12px; color:#c3c9d4; }
 #console #soundBtn[aria-pressed="true"]::before{ background:#5CFF6B; }

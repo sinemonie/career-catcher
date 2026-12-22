@@ -74,7 +74,7 @@ SPR.lock=sprite(7,8,r=>{ r(1,0,5,1,C.out); r(0,1,1,3,C.out); r(6,1,1,3,C.out); r
 SPR.star=sprite(11,11,r=>{ const o=[[5,0,1],[4,1,3],[4,2,3],[0,3,11],[0,4,11],[1,5,9],[2,6,7],[1,7,9],[1,8,9],[1,9,4],[6,9,4],[1,10,2],[8,10,2]];
   o.forEach(([x,y,w])=>r(x,y,w,1,C.out)); r(5,1,1,3,C.gold); r(1,4,9,1,C.gold); r(3,5,5,1,C.gold); r(3,6,5,1,C.gold); r(3,7,5,1,C.gold); r(2,8,3,1,C.gold); r(6,8,3,1,C.gold); r(2,9,1,1,C.gold); r(8,9,1,1,C.gold); });
 /* per-company interior themes */
-const THEMES={ growthink:{ wain:"#72ab4c" }, cprime:{ wain:"#ec6f4a" }, algolia:{ wain:"#4c8dff" }, synthesia:{ wain:"#dd68b8" } };
+const THEMES={ growthink:{ wain:"#72ab4c" }, cprime:{ wain:"#f28a2e" }, algolia:{ wain:"#6970f5" }, synthesia:{ wain:"#2f7dff" } };
 function plaqueSprite(z){ return sprite(16,16,(r,disc)=>{ r(2,2,12,12,C.out); r(3,3,10,10,z.accent); r(3,12,10,1,z.accentDark); paintIcon(r,disc,z.key,8,8,C.white,z.accent); }); }
 /* the company icon on its own, for the badges in the status strip */
 function badgeIcon(key,bg){ return sprite(10,10,(r,disc)=>paintIcon(r,disc,key,5,5,C.white,bg)).toDataURL(); }

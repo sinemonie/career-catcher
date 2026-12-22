@@ -55,7 +55,7 @@ function drawLabel(text,cx,y,locked){
 const FURN_IMG=loadImgs({sheet:FURN.src}).sheet;
 function drawF(name,x,y,scale){ const [sx,sy,w,h]=FURN.at[name], s=scale||1/RES; if(isReady(FURN_IMG)) ctx.drawImage(FURN_IMG,sx,sy,w,h,Math.round(x),Math.round(y),w*s,h*s); }
 function drawFB(name,x,bottom){ drawF(name,x,bottom-FURN.at[name][3]/RES); }
-const GUARD_LOOK=["guard_green","guard_red","guard_blue","guard_pink"];
+const GUARD_LOOK=["guard_green","guard_orange","guard_indigo","guard_blue"];
 const labelY=z=>Math.max(20,z._top-16);   // leaves room for the objective arrow under the top edge
 
 /* ============================================================
@@ -132,7 +132,7 @@ function drawRoomShell(z){
 /* room map letters -> furniture in the FURN sheet. Wide pieces are one drawing for the whole run of letters:
    whiteboard 5 tiles, green screen 7, shared bench 4, sofa 2, trophy table 3. */
 const WALL_ART={ B:"bookshelf", F:"cabinet", N:"window", C:"clock", V:"tv", Z:"plaque", H:"whiteboard", G:"greenscreen" };
-const FLOOR_ART={ D:"cubicle", d:"sdesk", L:"lectern", e:"bench", S:"sofa", R:"rack", K:"camera", Y:"beanbag", o:"round", P:"plant" };
+const FLOOR_ART={ D:"cubicle", d:"sdesk", L:"lectern", e:"bench", S:"sofa", R:"rack", K:"camera", Y:"dchair", o:"round", P:"plant" };
 const WIDE_ART=new Set(["H","G","e","S","T"]);
 function sparkle(x,y,r){ ctx.fillStyle="#ffffff"; ctx.fillRect(x-1,y-r,2,r*2); ctx.fillRect(x-r,y-1,r*2,2); }
 function renderRoom(){

@@ -30,7 +30,7 @@ python3 -m http.server
 - `index.html`: page, console shell and script order
 - `css/style.css`: shell and in-game boxes; `css/ending.css`: title menu layout, summary page, sound button
 - `js/data.js`: all career content (offices, roles, facts, rooms, characters, contact links)
-- `js/art.js`, `js/assets.js`: palette, pixel sprites, embedded images. Buildings, characters and plants are from the Tiny Swords pack by Pixel Frog, with green and pink recolours; furniture is original, drawn to match it
+- `js/art.js`, `js/assets.js`: palette, pixel sprites, embedded images. Buildings, characters and plants are from the Tiny Swords pack by Pixel Frog, with team colours recoloured per company; furniture is original, drawn to match it
 - `js/world.js`, `js/core.js`, `js/render.js`: map, movement and dialogue, drawing
 - `js/catches.js`, `js/rush.js`: office catches, Gold Rush
 - `js/npcs.js`, `js/audio.js`, `js/save.js`: characters, sound effects, saved progress
