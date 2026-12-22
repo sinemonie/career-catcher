@@ -120,13 +120,19 @@ canvas.crisp{ image-rendering:crisp-edges; image-rendering:pixelated; }
 button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
 #console .console-controls button:focus-visible{ outline-color:var(--ink); }
 
-/* wide console: everything in one row */
+/* desktop and tablet: a classic upright handheld. Everything is sized from --s, so the whole console scales
+   as one piece and keeps its proportions (fitConsole in ui.js finds the largest that fits). */
 @media (min-width:560px) and (min-height:501px){
-  :root{ --cell:42px; }
-  .console-controls{ grid-template-areas:"dpad ss ab"; padding:12px 20px 4px; }
-  .startselect{ align-self:end; }
-  .speaker{ right:28px; bottom:6px; }
-  .ab-wrap{ padding-bottom:34px; }
+  :root{ --cell:calc(40px * var(--s)); --ab:calc(53px * var(--s)); --pad:calc(16px * var(--s)); --bz:calc(21px * var(--s)); }
+  #console{ aspect-ratio:.82; width:calc(var(--cw) + 2 * (var(--pad) + var(--bz)) + 4px); display:flex; flex-direction:column;
+    border-radius:14px 14px calc(58px * var(--s)) 14px; padding-top:calc(14px * var(--s)); padding-bottom:calc(12px * var(--s)); }
+  .screen-bezel{ border-radius:12px 12px calc(35px * var(--s)) 12px; padding-top:2px; padding-bottom:2px; }
+  .console-controls{ flex:1; grid-template-rows:1fr auto; row-gap:0; padding:calc(8px * var(--s)) calc(11px * var(--s)) 0; }
+  .ab-wrap{ gap:calc(11px * var(--s)); padding-bottom:0; }
+  .ab-btn{ font-size:calc(11px * var(--s)); }
+  #btnA{ transform:translateY(calc(-17px * var(--s))); } #btnB{ transform:translateY(calc(13px * var(--s))); }
+  .startselect{ gap:calc(8px * var(--s)); padding-right:calc(24px * var(--s)); }
+  .speaker{ right:calc(10px * var(--s)); bottom:calc(8px * var(--s)); width:calc(50px * var(--s)); height:calc(34px * var(--s)); }
 }
 /* phones: the shell runs edge to edge so the screen gets the width */
 @media (max-width:559px) and (min-height:501px){
