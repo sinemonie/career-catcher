@@ -23,36 +23,40 @@
 </head>
 <body>
 <div id="wrap">
-  <h1 class="title">CAREER CATCHERS</h1>
-  <p class="subtitle">west coast to London, office by office</p>
+  <h1 class="title">Career Catchers <span>West Coast to London, office by office</span></h1>
 
   <div id="console">
-    <div class="console-topbar"><span class="led off" id="led"></span><span class="brand">CAREER BOY <em>COLOR</em></span></div>
-
     <div class="screen-bezel">
-      <div id="screen-label">DOT MATRIX · NO BATTERIES REQUIRED</div>
+      <div id="strip">
+        <div id="hud"></div>
+        <div id="objective"></div>
+        <div id="total"></div>
+      </div>
       <div id="canvas-wrap">
         <canvas id="canvas" width="416" height="288" aria-label="Career Catchers game screen"></canvas>
 
-        <div id="rush-hud" class="hidden"><span class="pk-box" id="rush-time">TIME 10.0</span><span class="pk-box" id="rush-score">GOLD 0</span></div>
         <div id="countdown" class="hidden"></div>
-        <div id="dialog" class="pk-box hidden" role="status" aria-live="polite"><span id="dialog-title"></span><span id="dialog-text"></span><span id="dialog-next">&#9660;</span></div>
+        <div id="dialog" class="pk-box hidden" role="status" aria-live="polite"><span id="dialog-title"></span><span id="dialog-text"></span><span id="dialog-next"></span></div>
 
         <div id="intro-overlay" class="overlay">
           <div class="title-logo">CAREER<br>CATCHERS</div>
-          <div class="title-badges"><span style="background:#8FD35C"></span><span style="background:#5BA8FF"></span><span style="background:#5468FF"></span><span style="background:#A78BFA"></span></div>
+          <div class="title-badges"><span style="background:#8FD35C"></span><span style="background:#F2744B"></span><span style="background:#4C8DFF"></span><span style="background:#E86FC5"></span></div>
           <p class="title-sub">A career in four offices, from the West Coast to London.</p>
-          <button class="btn" id="startBtn">PRESS START</button>
+          <button class="menu-btn selected" id="startBtn">PRESS START</button>
         </div>
 
         <div id="journal-overlay" class="overlay hidden">
           <div class="pk-box journal-panel">
-            <div class="journal-head">Career-dex</div>
-            <div id="journal-list"></div>
-            <button class="btn-ghost" id="journalClose">Close</button>
+            <div class="journal-head"><span>Career-dex</span><span class="journal-scroll" aria-hidden="true"><i class="tri up"></i><i class="tri down"></i>scroll</span></div>
+            <div id="journal-list" tabindex="-1"></div>
+            <div class="journal-actions">
+              <button class="menu-btn native" id="journalClose">Close</button>
+              <button class="menu-btn native hidden" id="journalSummary">Career summary</button>
+            </div>
           </div>
         </div>
       </div>
+      <div class="brand console-topbar"><span class="led off" id="led"></span>CAREER BOY <em><b>C</b><b>O</b><b>L</b><b>O</b><b>R</b></em></div>
     </div>
 
     <div class="console-controls">
@@ -62,21 +66,19 @@
         <button class="down" aria-label="Move down"></button>
         <button class="right" aria-label="Move right"></button>
       </div>
-      <div class="ab-wrap">
-        <button id="btnA" class="ab-btn" aria-label="A: talk or confirm">A</button>
-        <button id="btnB" class="ab-btn" aria-label="B: back">B</button>
+      <div class="startselect">
+        <button class="pill" id="btnSelect" aria-label="Select: how to play">SELECT</button>
+        <button class="pill" id="btnStart" aria-label="Start: open Career-dex">START</button>
       </div>
+      <div class="ab-wrap">
+        <button id="btnB" class="ab-btn" aria-label="B: back">B</button>
+        <button id="btnA" class="ab-btn" aria-label="A: talk or confirm">A</button>
+      </div>
+      <div class="speaker" aria-hidden="true"></div>
     </div>
-    <div class="startselect">
-      <button class="pill" id="btnSelect" aria-label="Select: how to play">SELECT</button>
-      <button class="pill" id="btnStart" aria-label="Start: open Career-dex">START</button>
-    </div>
-    <div class="speaker"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   </div>
 
-  <div id="objective" class="hidden"></div>
-  <div id="hud"></div>
-  <div id="hint">Arrows/WASD move · A (Z/Space) talk · B (X/Esc) back · START (Enter) Career-dex · SELECT (Shift) help</div>
+  <p id="hint"><span class="hint-keys">Move: arrows &nbsp; A: Z &nbsp; B: X &nbsp; Start: Enter &nbsp; Select: Shift</span><span class="hint-touch">D-pad to move, A to talk</span></p>
 </div>
 
 <script src="js/assets.js?v=2"></script>

@@ -27,10 +27,12 @@ function say(msgs,onDone){
   dlg.queue=msgs.map(m=>typeof m==="string"?{text:m}:m); dlg.onDone=onDone||null; dlg.open=true;
   dlgEl.classList.remove("hidden"); clearDirs(); nextMsg();
 }
-function nextMsg(){ if(!dlg.queue.length){ closeDlg(); return; } dlg.cur=dlg.queue.shift(); dlg.shown=0; dlg.lastShown=-1; dlgTitle.textContent=dlg.cur.title||""; renderDlg(); }
-function renderDlg(){ const n=Math.floor(dlg.shown); if(n===dlg.lastShown) return; dlg.lastShown=n;
+function nextMsg(){ if(!dlg.queue.length){ closeDlg(); return; } dlg.cur=dlg.queue.shift(); dlg.shown=0; dlg.lastShown=-1; 
+  const t=dlg.cur.title||""; dlgTitle.textContent=t.replace(" \u2605",""); dlgTitle.classList.toggle("star",t.includes("\u2605"));
+  renderDlg(); }
+function renderDlg(){ const n=Math.floor(dlg.shown); if(n===dlg.lastShown) return; dlg.lastShown=n; if(n%3===1) sfx("talk");
   dlgText.textContent=dlg.cur.text.slice(0,n); dlgNext.style.visibility=n>=dlg.cur.text.length?"visible":"hidden"; }
-function advance(){ if(!dlg.open) return; if(dlg.shown<dlg.cur.text.length){ dlg.shown=dlg.cur.text.length; renderDlg(); return; } nextMsg(); }
+function advance(){ if(!dlg.open) return; if(dlg.shown<dlg.cur.text.length){ dlg.shown=dlg.cur.text.length; renderDlg(); return; } sfx("select"); nextMsg(); }
 function closeDlg(){ dlg.open=false; dlgEl.classList.add("hidden"); const cb=dlg.onDone; dlg.onDone=null; if(cb) cb(); }
 function updateDialog(dt){ if(dlg.open&&dlg.cur&&dlg.shown<dlg.cur.text.length){ dlg.shown=Math.min(dlg.cur.text.length,dlg.shown+dt*TYPE_SPEED); renderDlg(); } }
 dlgEl.addEventListener("click",advance);
@@ -77,7 +79,7 @@ function pressStart(){ if(dlg.open) return; if(modal.cur) return modal.cur.press
 function pressSelect(){ if(dlg.open) return; if(modal.cur) return modal.cur.press("select");
   if(!state.started||rush.phase!=="idle") return;
   say([{title:"How to play",text:"Move with the D-pad or arrow keys. A (Z or Space) talks and confirms. B (X or Esc) goes back."},
-       {title:"How to play",text:"Find every memory in an office, claim its trophy, and the guard down the road lets you through. START (Enter) opens your Career-dex."}]); }
+       {title:"How to play",text:"Find every memory in an office, claim its trophy, and the guard down the road lets you through. The golden memory in each office is a quick challenge with a star to win. START (Enter) opens your Career-dex."}]); }
 
 /* ============================================================
    MOVEMENT + INTERACTION
@@ -86,7 +88,8 @@ function roomChar(x,y){ const row=room&&room.room[y]; return row?(row[x]||" "):"
 function roomWalkable(x,y){ const c=roomChar(x,y); return (c==="."||c==="*"||c==="M")&&!npcAt(room,x,y); }
 function tryStep(dir){
   P.facing=dir; const nx=P.x+DV[dir][0], ny=P.y+DV[dir][1];
-  const free=mode==="world"?!worldBlocked(nx,ny):roomWalkable(nx,ny);
+  const fenced=rush.phase==="play"&&nx<FIELD_X0;   // no wandering off mid Gold Rush
+  const free=!fenced&&(mode==="world"?!worldBlocked(nx,ny):roomWalkable(nx,ny));
   if(!free){ if(!bumpLock&&interactAt(nx,ny)) bumpLock=true; return false; }
   P.fx=P.x; P.fy=P.y; P.x=nx; P.y=ny; P.t=0; P.moving=true; return true;
 }
@@ -99,6 +102,7 @@ function updatePlayer(dt){
   if(canControl()){ const d=curDir(); if(d) tryStep(d); }
 }
 function interactAt(x,y){
+  if(rush.phase==="play") return false;
   if(mode==="room"){ const n=npcAt(room,x,y); if(n){ interactNPC(n); return true; } if(roomChar(x,y)==="T"){ interactTable(room); return true; } return false; }
   for(const g of GATES){ const p=guardPos(g); if(p.x===x&&p.y===y){ interactGuard(g); return true; } }
   if(x===MINER.x&&y===MINER.y){ interactMiner(); return true; }
@@ -121,7 +125,7 @@ function onArrive(){
 }
 function collectMemory(g){
   g.got=true; const f=found(room), n=room.gems.length;
-  burst((g.x+.5)*TILE,(g.y+.4)*TILE,g.star?C.gold:room.accent,g.star?26:16); sfx("gem");
+  burst((g.x+.5)*TILE,(g.y+.4)*TILE,g.star?C.gold:room.accent,g.star?26:16); sfx(g.star?"star":"gem");
   const msgs=[{title:"Memory "+f+" of "+n+(g.star?" \u2605":""),text:g.fact}];
   if(f===n) msgs.push({text:room.ongoing?"That's every memory in this office. Something is waiting at the table.":"That's every memory in this office! A trophy has appeared on the table."});
   track("memory_found",{office:room.name,found:f,total:n}); updateHUD(); saveGame(); say(msgs);
@@ -149,7 +153,7 @@ function interactTable(z){
   else { msgs.push({title:"Exploration complete",text:"Every office explored. The Gold Fields east of Synthesia have opened up. Talk to the miner there to play Gold Rush."});
          msgs.push({text:"Press START any time to look back through your Career-dex."}); track("exploration_complete"); }
   track(z.ongoing?"chapter_ongoing_viewed":"trophy_claimed",{office:z.name}); track("gate_opened",{gate:gi,next:GATES[gi].next});
-  say(msgs,()=>{ if(explorationDone()) openEnding("finish"); });
+  say(msgs,()=>{ sfx("gate"); if(explorationDone()) openEnding("finish"); });
 }
 function interactGuard(g){
   const z=zones[g.zone];
@@ -162,7 +166,6 @@ function interactGuard(g){
 }
 function interactMiner(){
   if(rush.phase!=="idle") return;
-  say([{title:"Miner",text:"Gold's popping up all over the fields! Grab as many nuggets as you can in "+RUSH_SECONDS+" seconds."},
-       {title:"Miner",text:"Big nuggets are worth 3. Your best on this device: "+rush.best+". Ready? Go!"}],startRush);
+  say(minerIntro(),startRush);
 }
 

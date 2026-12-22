@@ -105,12 +105,28 @@ SPR.sign=sprite(16,16,r=>{ r(1,1,14,9,C.out); r(2,2,12,7,C.woodL); r(2,2,12,1,C.
 SPR.arrow=sprite(9,6,r=>{ r(0,0,9,1,C.out); for(let i=1;i<5;i++){ r(i-1,i,1,1,C.out); r(i,i,9-2*i,1,C.gold); r(9-i,i,1,1,C.out); } r(4,5,1,1,C.out); });
 SPR.lock=sprite(7,8,r=>{ r(1,0,5,1,C.out); r(0,1,1,3,C.out); r(6,1,1,3,C.out); r(0,3,7,5,C.out); r(1,4,5,3,C.gold); r(3,5,1,1,C.out); });
 
+SPR.star=sprite(11,11,r=>{ const o=[[5,0,1],[4,1,3],[4,2,3],[0,3,11],[0,4,11],[1,5,9],[2,6,7],[1,7,9],[1,8,9],[1,9,4],[6,9,4],[1,10,2],[8,10,2]];
+  o.forEach(([x,y,w])=>r(x,y,w,1,C.out)); r(5,1,1,3,C.gold); r(1,4,9,1,C.gold); r(3,5,5,1,C.gold); r(3,6,5,1,C.gold); r(3,7,5,1,C.gold); r(2,8,3,1,C.gold); r(6,8,3,1,C.gold); r(2,9,1,1,C.gold); r(8,9,1,1,C.gold); });
+/* Synthesia: a bright modern studio, on the same 16px-per-tile grid as the interiors */
+SPR.studio=sprite(44,44,(r,disc)=>{ const pk="#E86FC5", pkD="#A83E8C", wall="#fdf4fa", wallD="#e6cfe0", glass=C.screenL, gl="#8fd0ee";
+  r(7,2,1,7,C.out); r(5,3,5,1,C.out); r(6,5,3,1,C.out);                                   /* aerial */
+  r(12,0,20,13,C.out); r(13,1,18,11,pk); r(13,1,18,1,"#f7a9de"); r(13,11,18,1,pkD);         /* sign */
+  for(let i=0;i<7;i++){ const w=(i<=3?i+1:7-i)*2; r(18,3+i,w,1,C.white); }
+  r(1,9,11,4,C.out); r(32,9,11,4,C.out); r(0,12,44,32,C.out);                              /* roof line */
+  r(1,13,42,3,pk); r(1,13,42,1,"#f7a9de"); r(1,15,42,1,pkD); r(1,16,42,1,C.out);
+  r(1,17,42,24,wall); r(1,17,42,1,wallD); r(1,38,42,3,wallD);
+  [[3,19,11],[17,19,10],[30,19,11]].forEach(([x,y,w])=>{ r(x,y,w,8,C.out); r(x+1,y+1,w-2,6,glass); r(x+1,y+4,w-2,3,gl); r(x+2,y+1,2,3,"#ffffff"); r(x+(w>>1),y+1,1,6,C.out); });
+  [[3,30,11],[30,30,11]].forEach(([x,y,w])=>{ r(x,y,w,9,C.out); r(x+1,y+1,w-2,7,glass); r(x+1,y+5,w-2,3,gl); r(x+2,y+1,2,4,"#ffffff"); });
+  r(15,28,14,2,C.out); r(16,28,12,1,pk);                                                  /* awning */
+  r(16,30,12,13,C.out); r(17,31,10,12,"#3b4660"); r(17,31,10,2,C.goldL); r(18,34,3,9,gl); r(23,34,3,9,gl); r(21,31,2,12,C.out); r(20,37,1,2,C.gold); r(23,37,1,2,C.gold);
+  r(1,41,15,2,"#8d97a3"); r(28,41,15,2,"#8d97a3"); r(17,43,10,1,C.out); });
+
 /* per-company interior themes */
 const THEMES={
   growthink:{ floor:"checker", a:"#d9ecc4", b:"#b7dc9a", paper:"#eef6e4", stripe:"#dcecd0", wain:"#4C8C4A" },
-  cprime:   { floor:"planks",  a:"#cfe1fb", b:"#a9c9f5", paper:"#e6f0ff", stripe:"#d3e4fd", wain:"#2684FF" },
-  algolia:  { floor:"tiles",   a:"#c3cdf5", b:"#a4b1ee", paper:"#e6eafd", stripe:"#d2d9fa", wain:"#5468FF" },
-  synthesia:{ floor:"dots",    a:"#e3dbf7", b:"#c7b6ef", paper:"#f0eafd", stripe:"#e2d6f9", wain:"#6C5CE7" }
+  cprime:   { floor:"planks",  a:"#fbe6d6", b:"#f1cbb2", paper:"#fdf3ea", stripe:"#fae3d3", wain:"#D9603A" },
+  algolia:  { floor:"tiles",   a:"#d3e2fb", b:"#b0caf5", paper:"#eaf2ff", stripe:"#d8e6fd", wain:"#3A74E0" },
+  synthesia:{ floor:"dots",    a:"#fbe6f4", b:"#efc0e0", paper:"#fef2fa", stripe:"#f9dff0", wain:"#D257AE" }
 };
 function floorTile(t){ return sprite(16,16,r=>{
   if(t.floor==="checker"){ r(0,0,16,16,t.a); r(0,0,8,8,t.b); r(8,8,8,8,t.b); }
@@ -136,6 +152,8 @@ function tableSprite(z){ return sprite(48,20,r=>{ r(1,2,46,12,C.out); r(2,3,44,1
   r(2,11,44,2,z.accentDark); for(let x=5;x<44;x+=6) r(x,13,3,2,z.accentDark);
   r(4,14,3,6,C.out); r(41,14,3,6,C.out); r(5,14,1,5,C.woodD); r(42,14,1,5,C.woodD); }); }
 function beanbagSprite(acc){ return sprite(16,16,(r,disc)=>{ disc(8,10,6.5,C.out); disc(8,10,5.5,acc); disc(6,8,2.5,mix(acc,"#ffffff",.35)); }); }
+/* the company icon on its own, for the badges in the status strip */
+function badgeIcon(key,bg){ return sprite(10,10,(r,disc)=>paintIcon(r,disc,key,5,5,C.white,bg)).toDataURL(); }
 const tileCache={};
 function whiteboard(l,rt,idx){ const k="wb"+l+rt+(idx%3); return tileCache[k]||(tileCache[k]=sprite(16,16,r=>{
   r(0,2,16,11,C.out); r(0,3,16,9,C.white); if(l) r(1,2,1,11,C.out); if(rt) r(14,2,1,11,C.out);

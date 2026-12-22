@@ -1,4 +1,48 @@
 # career-catcher
-Mini game giving a brief summary of career highlights
+
+A Game Boy style mini game about one career: four offices, 19 memories to collect, a trophy in each room, and a Gold Rush at the end. In a hurry? Pick **CAREER SUMMARY** on the title screen to read the whole thing on one page.
 
 **[View it live →](https://sinemonie.github.io/career-catcher/)**
+
+## Controls
+
+| Action | Keyboard | On screen |
+| --- | --- | --- |
+| Move | Arrows or WASD | D-pad |
+| Talk, confirm | Z, J or Space | A |
+| Back | X, K or Esc | B |
+| Career-dex | Enter | START |
+| How to play | Shift | SELECT |
+| Sound (off by default) | M | SOUND button |
+
+Progress is saved in the browser on each device.
+
+## Run it locally
+
+No build and no dependencies. Open `index.html`, or serve the folder:
+
+```
+python3 -m http.server
+```
+
+## Files
+
+- `index.html`: page, console shell and script order
+- `css/style.css`: shell and in-game boxes; `css/ending.css`: title menu layout, summary page, sound button
+- `js/data.js`: all career content (offices, roles, facts, rooms, characters, contact links)
+- `js/art.js`, `js/assets.js`: palette, pixel sprites, embedded images
+- `js/world.js`, `js/core.js`, `js/render.js`: map, movement and dialogue, drawing
+- `js/catches.js`, `js/rush.js`: office catches, Gold Rush
+- `js/npcs.js`, `js/audio.js`, `js/save.js`: characters, sound effects, saved progress
+- `js/ui.js`, `js/ending.js`, `js/main.js`: HUD and Career-dex, title menu and summary, main loop
+
+## Contact links
+
+Fill in `CONTACT_LINKS` near the top of `js/data.js`. The summary page shows them at the end; an empty list hides the section.
+
+```js
+const CONTACT_LINKS=[
+  { label:"LinkedIn", url:"https://..." },
+  { label:"Email", url:"mailto:..." }
+];
+```
