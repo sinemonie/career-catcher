@@ -123,12 +123,19 @@ button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
 /* desktop and tablet: a classic upright handheld. Everything is sized from --s, so the whole console scales
    as one piece and keeps its proportions (fitConsole in ui.js finds the largest that fits). */
 @media (min-width:560px) and (min-height:501px){
-  :root{ --cell:calc(40px * var(--s)); --ab:calc(53px * var(--s)); --pad:calc(16px * var(--s)); --bz:calc(21px * var(--s)); }
+  :root{ --cell:calc(40px * var(--s)); --ab:calc(53px * var(--s)); --pad:calc(12px * var(--s)); --bz:calc(12px * var(--s)); }
   #console{ aspect-ratio:.82; width:calc(var(--cw) + 2 * (var(--pad) + var(--bz)) + 4px); display:flex; flex-direction:column;
     border-radius:14px 14px calc(58px * var(--s)) 14px; padding-top:calc(14px * var(--s)); padding-bottom:calc(12px * var(--s)); }
   .screen-bezel{ border-radius:12px 12px calc(35px * var(--s)) 12px; padding-top:2px; padding-bottom:2px; }
   .console-controls{ flex:1; grid-template-rows:1fr auto; row-gap:0; padding:calc(8px * var(--s)) calc(11px * var(--s)) 0; }
   .ab-wrap{ gap:calc(11px * var(--s)); padding-bottom:0; }
+  /* text is sized for reading, not in step with the pixel art */
+  #console #canvas-wrap{ --f8:max(9px,calc(10.5px * var(--s))); --f10:max(11px,calc(13px * var(--s))); }
+  h1.title,#hint{ font-size:clamp(8px,calc(8px * var(--s)),11px); }
+  .brand,#strip,#console #soundBtn,.pill{ font-size:max(8px,calc(8.5px * var(--s))); }
+  .brand,#strip{ height:max(26px,calc(24px * var(--s))); }
+  #console #soundBtn{ height:44px; padding-bottom:calc(44px - max(26px,calc(24px * var(--s))) - 2px); }
+  .pill{ width:max(72px,calc(66px * var(--s))); }
   .ab-btn{ font-size:calc(11px * var(--s)); }
   #btnA{ transform:translateY(calc(-17px * var(--s))); } #btnB{ transform:translateY(calc(13px * var(--s))); }
   .startselect{ gap:calc(8px * var(--s)); padding-right:calc(24px * var(--s)); }
