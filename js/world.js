@@ -16,7 +16,7 @@ function addProp(x,y,kind){ const p={x,y,kind,block:true}; props.push(p); propAt
 for(let x=0;x<WORLD_COLS;x++){ if(isWaterX(x)) continue; addProp(x,0,(x%3===1)?"tree2":"tree1"); addProp(x,8,(x%4===2)?"tree2":"tree1"); }
 for(let y=1;y<=7;y++){ addProp(0,y,y%2?"tree1":"tree2"); addProp(WORLD_COLS-1,y,y%2?"tree2":"tree1"); }
 GATES.forEach(g=>{ [1,2,3,6,7].forEach(y=>addProp(g.x,y,y%2?"tree1":"tree2")); addProp(g.x,5,"bush"); });
-[[3,2],[7,2],[12,2],[16,2],[38,3],[42,2],[46,3],[50,2]].forEach(([x,y])=>addProp(x,y,"bush"));
+[[3,2],[7,2],[12,2],[16,2],[38,3],[42,2],[45,2],[51,2]].forEach(([x,y])=>addProp(x,y,"bush"));
 [[58,2,"rock2"],[61,5,"rock1"],[63,2,"rock2"],[64,6,"rock1"]].forEach(([x,y,k])=>addProp(x,y,k));
 
 const SIGNS=[
@@ -30,7 +30,7 @@ const SIGNS=[
 const signAt=(x,y)=>SIGNS.find(s=>s.x===x&&s.y===y);
 
 const footprint=new Set();
-zones.forEach(z=>{ for(let x=z.worldX-1;x<=z.worldX+1;x++) for(let y=1;y<=3;y++) if(!(x===z.worldX&&y===3)) footprint.add(x+","+y); });
+zones.forEach(z=>{ const r=z.key==="synthesia"?2:1; for(let x=z.worldX-r;x<=z.worldX+r;x++) for(let y=1;y<=3;y++) if(!(x===z.worldX&&y===3)) footprint.add(x+","+y); });
 const doorAt=(x,y)=>y===3?zones.find(z=>z.worldX===x):undefined;
 
 function worldBlocked(x,y){

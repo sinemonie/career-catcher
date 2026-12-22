@@ -13,9 +13,9 @@
 const CONTACT_LINKS=[
   { label:"LinkedIn", url:"https://www.linkedin.com/in/simonechengchen/" }
 ];
-/* npcs: who stands in the office. x,y must be a '.' floor tile that blocks nothing; look picks the sprite in npcs.js. */
+/* npcs: who stands in the office. x,y must be a '.' floor tile that blocks nothing; look picks the character in UNITS (assets.js). */
 const zones=[
- { key:"growthink", catchGem:2, name:"Growthink", accent:"#8FD35C", accentDark:"#4C8C4A", building:"cottage", bw:2.0, worldX:5,
+ { key:"growthink", catchGem:2, name:"Growthink", accent:"#8FD35C", accentDark:"#4C8C4A", worldX:5,
    role:"Business Analyst → Engagement Manager",
    region:"West Coast",
    npcs:[{ x:11, y:2, name:"Colleague", look:"colleague", lines:[
@@ -38,7 +38,7 @@ const zones=[
     " .*.......*. ",
     " P.........P ",
     "      M      "] },
- { key:"cprime", catchGem:2, name:"cPrime", accent:"#F2744B", accentDark:"#B8472A", building:"castle", bw:3.0, worldX:14,
+ { key:"cprime", catchGem:2, name:"cPrime", accent:"#F2744B", accentDark:"#B8472A", worldX:14,
    role:"Engagement Manager → Solutions Architect",
    region:"West Coast",
    npcs:[{ x:5, y:2, name:"Trainee", look:"trainee", lines:[
@@ -62,7 +62,7 @@ const zones=[
     " ..*.....*.. ",
     " P.........P ",
     "      M      "] },
- { key:"algolia", catchGem:2, name:"Algolia", accent:"#4C8DFF", accentDark:"#2A56C6", building:"tower", bw:1.8, worldX:40,
+ { key:"algolia", catchGem:2, name:"Algolia", accent:"#4C8DFF", accentDark:"#2A56C6", worldX:40,
    role:"Sr Customer Success Manager → Sr CS Operations Manager",
    region:"London",
    npcs:[{ x:9, y:5, name:"Engineer", look:"engineer", lines:[
@@ -86,7 +86,7 @@ const zones=[
     " ........... ",
     " P.........P ",
     "      M      "] },
- { key:"synthesia", catchGem:2, name:"Synthesia", accent:"#E86FC5", accentDark:"#A83E8C", building:"mine", bw:2.6, worldX:48, ongoing:true,
+ { key:"synthesia", catchGem:2, name:"Synthesia", accent:"#E86FC5", accentDark:"#A83E8C", worldX:48, ongoing:true,
    role:"Revenue Operations Manager → Sr Revenue Operations Manager (today)",
    region:"London",
    npcs:[{ x:6, y:2, name:"AI avatar", look:"avatar", lines:[

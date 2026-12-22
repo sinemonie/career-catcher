@@ -24,10 +24,16 @@ function drawParticles(){
    RENDER: shared pieces
    ============================================================ */
 function drawTS(key,cx,bottom,w,flip){ const d=TS_DIMS[key], h=w*d[1]/d[0], img=TSI[key];
-  if(isReady(img)){ const x=Math.round(cx-w/2), y=Math.round(bottom-h);
+  if(isReady(img)){ const x=Math.round(cx-w/2), y=Math.round(bottom-h); ctx.imageSmoothingEnabled=w*RES<d[0];   // only shrunk art is smoothed
     if(flip){ ctx.save(); ctx.translate(x+Math.round(w),y); ctx.scale(-1,1); ctx.drawImage(img,0,0,Math.round(w),Math.round(h)); ctx.restore(); }
-    else ctx.drawImage(img,x,y,Math.round(w),Math.round(h)); }
+    else ctx.drawImage(img,x,y,Math.round(w),Math.round(h)); ctx.imageSmoothingEnabled=false; }
   return h; }
+/* asset-pack art at its native pixels (half size on the 416px grid) */
+function drawHQ(z,cx,bottom){ const key=z.key+"HQ", d=TS_DIMS[key]; return drawTS(key,cx,bottom,d[0]/RES); }
+function drawUnit(key,cx,feetY,o){ const u=UNITS[key], img=UNIT_IMG[key], s=(o&&o.scale)||1/RES; if(!isReady(img)) return;
+  const f=u.n>1&&!calmMotion()?Math.floor((clock+cx*.013)*8)%u.n:0;
+  ctx.save(); ctx.translate(Math.round(cx),Math.round(feetY)); if(o&&o.flip) ctx.scale(-1,1);
+  ctx.drawImage(img,f*u.w,0,u.w,u.h,-u.ax*s,-u.ay*s,u.w*s,u.h*s); ctx.restore(); }
 function drawTSH(key,cx,bottom,h,flip){ const d=TS_DIMS[key]; return drawTS(key,cx,bottom,h*d[0]/d[1],flip); }
 function drawHero(cx,feetY){
   const dispW=TILE*2.9, dispH=dispW*64/48;
@@ -45,8 +51,7 @@ function drawLabel(text,cx,y,locked){
   ctx.fillStyle=locked?"#aab3c2":"#ffffff"; ctx.fillText(text,x+5+(locked?12:0),Math.round(y)+11);
 }
 
-/* the asset pack has nothing modern enough for Synthesia, so its studio is our own sprite */
-function drawStudio(cx,bottom){ const s=SPR.studio; blitB(s,cx-s.width,bottom); return s.height*2; }
+const GUARD_LOOK=["guard_green","guard_red","guard_blue","guard_pink"];
 const labelY=z=>Math.max(20,z._top-16);   // leaves room for the objective arrow under the top edge
 
 /* ============================================================
@@ -84,12 +89,11 @@ function renderWorld(){
     else ents.push({k:b,d:()=>drawTS(p.kind,cx,b-4,p.kind==="rock2"?TILE*1.05:TILE*.8)}); });
   SIGNS.forEach(s=>{ if(s.x<c0-1||s.x>c1+1) return; const b=(s.y+1)*TILE; ents.push({k:b,d:()=>blitB(SPR.sign,s.x*TILE,b-2)}); });
   zones.forEach(z=>{ const cx=(z.worldX+.5)*TILE, b=4*TILE-2; ents.push({k:b,d:()=>{
-    const w=z.bw*TILE; ctx.fillStyle="rgba(0,0,0,.18)"; ctx.fillRect(Math.round(cx-w*.42),b-3,Math.round(w*.84),5);
-    z._top=b-(z.key==="synthesia"?drawStudio(cx,b):drawTS(z.building,cx,b,w)); }}); });
+    z._top=b-drawHQ(z,cx,b); }}); });
   GATES.forEach(g=>{ const p=guardPos(g), b=(p.y+1)*TILE; ents.push({k:b-1,d:()=>{
-    drawTSH("guard",(p.x+.5)*TILE,b-1,TILE*1.5,true);
+    drawUnit(GUARD_LOOK[g.zone],(p.x+.5)*TILE,b,{flip:true});
     if(!zones[g.zone].claimed) blit(SPR.lock,(p.x+.5)*TILE-7,b-TILE*1.5-14+Math.round(Math.sin(clock*3)*1.5),2); }}); });
-  { const b=(MINER.y+1)*TILE; ents.push({k:b-1,d:()=>drawTSH("miner",(MINER.x+.5)*TILE,b-1,TILE*1.3,true)}); }
+  { const b=(MINER.y+1)*TILE; ents.push({k:b-1,d:()=>drawUnit("miner",(MINER.x+.5)*TILE,b,{flip:true})}); }
   rush.nuggets.forEach(n=>{ const b=(n.y+1)*TILE; ents.push({k:b-2,d:()=>{
     const bob=Math.round(Math.sin(clock*5+n.x)*2), w=n.v>1?TILE*.95:TILE*.62;
     ctx.fillStyle="rgba(0,0,0,.2)"; ctx.fillRect((n.x+.5)*TILE-8,b-6,16,3);

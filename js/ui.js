@@ -51,7 +51,8 @@ function fitConsole(){
   wrap.style.minHeight="";
   const max=Math.max(208,Math.min(832,vw-padX-chromeW,(window.innerHeight-chromeH)*416/288));
   const step=208/(window.devicePixelRatio||1), snap=Math.floor(max/step+.001)*step;
-  root.style.setProperty("--cw",(snap>=max*.88?snap:Math.floor(max/2)*2)+"px");
+  const w=snap>=max*.88?snap:Math.floor(max/2)*2, ratio=w*(window.devicePixelRatio||1)/canvas.width;
+  root.style.setProperty("--cw",w+"px"); canvas.classList.toggle("crisp",ratio>=1&&Math.abs(ratio-Math.round(ratio))<.01);
 }
 fitConsole();
 window.addEventListener("resize",fitConsole);

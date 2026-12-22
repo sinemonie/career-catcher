@@ -38,7 +38,8 @@ h1.title span{ margin-left:10px; color:#8b94a7; }
 }
 .screen-bezel{ background:#17181f; border-radius:8px 8px 18px 8px; padding:0 var(--bz,14px); width:max-content; margin:0 auto; }
 #canvas-wrap{ position:relative; overflow:hidden; background:#000; width:var(--cw); height:calc(var(--cw) * 288 / 416); }
-canvas{ display:block; width:100%; height:100%; image-rendering:crisp-edges; image-rendering:pixelated; }
+canvas{ display:block; width:100%; height:100%; }   /* drawn at 832px; .crisp is set when it maps to whole screen pixels */
+canvas.crisp{ image-rendering:crisp-edges; image-rendering:pixelated; }
 
 .brand{ position:relative; display:flex; align-items:center; width:var(--cw); height:26px; color:#c3c9d4; font-size:8px; letter-spacing:1px; white-space:pre; }
 .brand em{ font-style:normal; }

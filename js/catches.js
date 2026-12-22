@@ -233,7 +233,7 @@ synthesia(g){
       ctx.fillStyle="#43b85c"; ctx.fillRect(sx,sy,sw,sh); ctx.fillStyle="#3aa352"; for(let x=sx+14;x<sx+sw;x+=32) ctx.fillRect(x,sy,3,sh);
       ctx.fillStyle="#2f8a44"; ctx.fillRect(sx,sy+sh-16,sw,16);
       const d=stage==="watch"?cue():pose;
-      blitB(catchPresenter(d,g.z.accent),148+(d==="left"?-8:d==="right"?8:0),sy+sh-6+(d==="up"?-6:0),5);
+      drawUnit("avatar"+(d?"_"+(d==="left"?"right":d):""),208,sy+(d==="down"?82:sh-8),{scale:1,flip:d==="left"});   // the lance points the way
       if(d){ cBox(sx+8,sy+10,70,70,stage==="watch"?C.gold:stage==="oops"?C.redL:C.white); cArrow(d,sx+43,sy+45,5,C.out); }
       const label={ready:retry?"AGAIN":"TAKE "+(round+1),watch:"WATCH",turn:"YOU!",nice:"NICE!",oops:"OOPS"}[stage];
       const lw=label.length*16+16; cBox(sx+sw-lw-6,sy+10,lw,32,stage==="turn"?C.gold:C.white); cText(label,sx+sw-lw/2-6,sy+18,16,C.out,"center");
@@ -242,18 +242,3 @@ synthesia(g){
     } };
 }
 };
-/* the avatar: a neat presenter whose arms follow the direction */
-function catchPresenter(d,acc){ const k="pr"+d; return CSPR[k]||(CSPR[k]=sprite(24,26,(r,disc)=>{
-  const skin=NPC_LOOKS.avatar.skin, hair=NPC_LOOKS.avatar.hair, arm=(x,y,w,h)=>{ r(x-1,y-1,w+2,h+2,C.out); r(x,y,w,h,acc); };
-  r(6,15,12,11,C.out); r(7,16,10,10,acc); r(10,16,4,5,C.white); r(11,17,2,5,C.out);
-  if(d==="up"){ arm(3,6,2,11); arm(19,6,2,11); r(3,4,2,3,skin); r(19,4,2,3,skin); }
-  else if(d==="left"){ arm(2,16,6,2); r(0,16,2,2,skin); arm(18,17,2,7); }
-  else if(d==="right"){ arm(16,16,6,2); r(22,16,2,2,skin); arm(4,17,2,7); }
-  else if(d==="down"){ arm(2,18,3,6); arm(19,18,3,6); r(2,23,3,3,skin); r(19,23,3,3,skin); }
-  else { arm(4,17,2,7); arm(18,17,2,7); }
-  const y=d==="down"?2:0, ex=d==="left"?-2:d==="right"?2:0, ey=d==="up"?-1:d==="down"?1:0;
-  r(4,5+y,16,11,C.out); r(5,5+y,14,10,hair);
-  r(7,0+y,10,15,C.out); r(6,1+y,12,13,C.out); r(5,3+y,14,8,C.out); r(7,4+y,10,10,skin); r(6,4+y,12,6,skin);
-  r(8,1+y,8,1,hair); r(7,2+y,10,3,hair); r(5,4+y,2,10,hair); r(17,4+y,2,10,hair); r(9,2+y,4,1,mix(hair,"#ffffff",.25));
-  r(9+ex,8+y+ey,2,2,C.out); r(13+ex,8+y+ey,2,2,C.out); r(10+ex,12+y,4,1,C.red);
-})); }
