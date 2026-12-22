@@ -56,4 +56,4 @@ Buildings, characters, trees and other scenery: [Tiny Swords](https://pixelfrog-
 
 The pack's licence allows use and modification in personal and commercial projects, but not redistributing, reselling or repackaging the assets, even modified. The copies embedded in `js/assets.js` are here only to run this game: please don't extract or reuse them. Get the pack from the link above instead.
 
-Music: [High Quality 16-bit RPG Music](https://hydrogene.itch.io/high-quality-16-bit-music) by HydroGene, compressed and trimmed to loop.
+Music: [High Quality 16-bit RPG Music](https://hydrogene.itch.io/high-quality-16-bit-music) by HydroGene, released under CC0 (free for any use, credit optional). Compressed and trimmed to loop.
