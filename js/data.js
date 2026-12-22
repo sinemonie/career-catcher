@@ -118,9 +118,7 @@ zones.forEach(z=>{
     for(let x=0;x<row.length;x++) if(row[x]==="*") z.gems.push({x,y,fact:z.facts[fi++],got:false,star:false,catch:false}); });
   z.gems[z.catchGem].catch=true;
   if(z.gems.length!==z.facts.length) console.warn("gem/fact mismatch",z.key);
-  const t=THEMES[z.key];
-  z.spr={ floor:floorTile(t), wallTop:wallTop(t), wallLow:wallLow(t), gem:gemSprite(z.accent), trophy:trophySprite(z),
-          plaque:plaqueSprite(z), table:tableSprite(z), beanbag:beanbagSprite(z.accent) };
+  z.spr={ plaque:plaqueSprite(z) };
 });
 const found=z=>z.gems.filter(g=>g.got).length;
 const zoneUnlocked=i=>i===0||zones[i-1].claimed;

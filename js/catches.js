@@ -80,7 +80,7 @@ function startCatch(z,gem,done){
 function drawCatch(g){
   const th=THEMES[g.z.key], z=g.z;
   ctx.fillStyle=th.a; ctx.fillRect(0,0,VIEW_W,VIEW_H);
-  for(let y=1;y<ROWS;y++) for(let x=0;x<VIEW_COLS;x++) blit(z.spr.floor,x*TILE,y*TILE);
+  for(let y=1;y<ROWS;y++) for(let x=0;x<VIEW_COLS;x++) drawF("floor_"+z.key,x*TILE,y*TILE);
   ctx.save(); if(g.shake>0) ctx.translate(Math.floor(g.shake*30)%2?3:-3,0); g.draw(); ctx.restore();
   /* header: title, tries, time as a number and as a bar */
   ctx.fillStyle=C.out; ctx.fillRect(0,0,VIEW_W,40);
@@ -96,7 +96,7 @@ function cDim(){ ctx.fillStyle="rgba(13,14,20,.72)"; ctx.fillRect(0,0,VIEW_W,VIE
 const cBlink=t=>calmMotion()||(t*1.3)%1<.7;
 function drawCatchIntro(g){
   cDim(); const x=16, w=VIEW_W-32, y=24, h=240; cBox(x,y,w,h,C.white,"#9aa6b8");
-  ctx.fillStyle=g.z.accent; ctx.fillRect(x+10,y+10,w-20,42); blit(g.z.spr.plaque,x+15,y+15);
+  ctx.fillStyle=g.z.accent; ctx.fillRect(x+10,y+10,w-20,42); drawF("plaque_"+g.z.key,x+15,y+15);
   cText(g.title,x+58,y+24,16);
   cText(g.goal,VIEW_W/2,y+68,12,C.out,"center");
   const n=g.keys.length, cw=(w-40)/n;
@@ -109,7 +109,7 @@ function drawCatchIntro(g){
 function drawCatchResult(g){
   cDim(); const x=40, w=VIEW_W-80, y=54, h=180; cBox(x,y,w,h,C.white,"#9aa6b8");
   const bob=calmMotion()?0:Math.round(Math.sin(g.t*5)*2);
-  if(g.clean) blit(CSPR.star,VIEW_W/2-34,y+18+bob,4); else blit(g.z.spr.gem,VIEW_W/2-32,y+18,4);
+  if(g.clean) blit(CSPR.star,VIEW_W/2-34,y+18+bob,4); else drawF("gem_"+g.z.key,VIEW_W/2-32,y+18,1);
   cText(g.clean?"Clean catch!":"Close enough",VIEW_W/2,y+92,16,C.out,"center");
   cText(g.clean?"Memory + a star":"You keep the memory",VIEW_W/2,y+118,12,C.greyD,"center");
   if(g.t>=CATCH_LOCK+.2&&cBlink(g.t-CATCH_LOCK-.2)) cText("A: OK",VIEW_W/2,y+146,16,C.out,"center");
@@ -201,7 +201,7 @@ algolia(g){
       const over=g.phase==="hold"||g.phase==="result";
       for(let y=0;y<H;y++) for(let x=0;x<W;x++){ const px=X0+x*CW, py=Y0+y*CH, d=seen[x+","+y];
         ctx.fillStyle=d!==undefined?heat(d).c:(x+y)%2?"#e4e8f2":"#d3daea"; ctx.fillRect(px+1,py+1,CW-2,CH-2);
-        if(over&&x===hx&&y===hy) blit(g.z.spr.gem,px+12,py+2,2);
+        if(over&&x===hx&&y===hy) drawF("gem_"+g.z.key,px+12,py+2);
         else if(d!==undefined) cText(heat(d).w,px+CW/2,py+13,12,C.out,"center"); }
       if(!over||won){ const px=X0+cx*CW, py=Y0+cy*CH; const edge=(o,t,col)=>{ ctx.fillStyle=col; const X=px-o,Y=py-o,w=CW+o*2,h=CH+o*2; ctx.fillRect(X,Y,w,t); ctx.fillRect(X,Y+h-t,w,t); ctx.fillRect(X,Y,t,h); ctx.fillRect(X+w-t,Y,t,h); };
         edge(4,8,C.out); edge(2,4,C.gold);

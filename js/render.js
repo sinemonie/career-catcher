@@ -51,6 +51,10 @@ function drawLabel(text,cx,y,locked){
   ctx.fillStyle=locked?"#aab3c2":"#ffffff"; ctx.fillText(text,x+5+(locked?12:0),Math.round(y)+11);
 }
 
+/* one piece from the furniture sheet, at x,y (drawFB: standing on bottom) */
+const FURN_IMG=loadImgs({sheet:FURN.src}).sheet;
+function drawF(name,x,y,scale){ const [sx,sy,w,h]=FURN.at[name], s=scale||1/RES; if(isReady(FURN_IMG)) ctx.drawImage(FURN_IMG,sx,sy,w,h,Math.round(x),Math.round(y),w*s,h*s); }
+function drawFB(name,x,bottom){ drawF(name,x,bottom-FURN.at[name][3]/RES); }
 const GUARD_LOOK=["guard_green","guard_red","guard_blue","guard_pink"];
 const labelY=z=>Math.max(20,z._top-16);   // leaves room for the objective arrow under the top edge
 
@@ -87,7 +91,7 @@ function renderWorld(){
     if(p.kind==="tree1"||p.kind==="tree2") ents.push({k:b,d:()=>drawTSH(p.kind,cx,b+2,TILE*1.9)});
     else if(p.kind==="bush") ents.push({k:b,d:()=>drawTS("bush",cx,b-2,TILE*1.05)});
     else ents.push({k:b,d:()=>drawTS(p.kind,cx,b-4,p.kind==="rock2"?TILE*1.05:TILE*.8)}); });
-  SIGNS.forEach(s=>{ if(s.x<c0-1||s.x>c1+1) return; const b=(s.y+1)*TILE; ents.push({k:b,d:()=>blitB(SPR.sign,s.x*TILE,b-2)}); });
+  SIGNS.forEach(s=>{ if(s.x<c0-1||s.x>c1+1) return; const b=(s.y+1)*TILE; ents.push({k:b,d:()=>drawFB("sign",s.x*TILE,b)}); });
   zones.forEach(z=>{ const cx=(z.worldX+.5)*TILE, b=4*TILE-2; ents.push({k:b,d:()=>{
     z._top=b-drawHQ(z,cx,b); }}); });
   GATES.forEach(g=>{ const p=guardPos(g), b=(p.y+1)*TILE; ents.push({k:b-1,d:()=>{
@@ -125,56 +129,47 @@ function drawRoomShell(z){
   wall(L-T,0,T,B+T); wall(R,0,T,B+T); wall(L-T,B,5*TILE+T,T); wall(7*TILE,B,5*TILE+T,T);
   ctx.fillStyle=w; ctx.fillRect(L-T+2,B-2,T-4,6); ctx.fillRect(R+2,B-2,T-4,6);
 }
-const GOLD_GEM=gemSprite(C.gold);
+/* room map letters -> furniture in the FURN sheet. Wide pieces are one drawing for the whole run of letters:
+   whiteboard 5 tiles, green screen 7, shared bench 4, sofa 2, trophy table 3. */
+const WALL_ART={ B:"bookshelf", F:"cabinet", N:"window", C:"clock", V:"tv", Z:"plaque", H:"whiteboard", G:"greenscreen" };
+const FLOOR_ART={ D:"cubicle", d:"sdesk", L:"lectern", e:"bench", S:"sofa", R:"rack", K:"camera", Y:"beanbag", o:"round", P:"plant" };
+const WIDE_ART=new Set(["H","G","e","S","T"]);
 function sparkle(x,y,r){ ctx.fillStyle="#ffffff"; ctx.fillRect(x-1,y-r,2,r*2); ctx.fillRect(x-r,y-1,r*2,2); }
 function renderRoom(){
   const z=room, M=z.room;
   ctx.fillStyle=C.voidc; ctx.fillRect(0,0,VIEW_W,VIEW_H);
   for(let y=0;y<9;y++) for(let x=0;x<13;x++){ const ch=M[y][x]; if(ch===" ") continue; const px=x*TILE, py=y*TILE;
-    if(y===0) blit(z.spr.wallTop,px,py); else if(y===1) blit(z.spr.wallLow,px,py); else if(ch==="M") blit(SPR.mat,px,py); else blit(z.spr.floor,px,py); }
+    drawF(y===0?"wallTop_"+z.key:y===1?"wallLow_"+z.key:ch==="M"?"mat":"floor_"+z.key,px,py); }
   drawRoomShell(z);
   ctx.fillStyle="rgba(0,0,0,.12)"; ctx.fillRect(TILE,2*TILE,11*TILE,5);
   const row0=M[0];
-  for(let x=1;x<12;x++){ const ch=row0[x], px=x*TILE;
-    if(ch==="B") blit(SPR.bookshelf,px,0); else if(ch==="F") blit(SPR.cabinet,px,0);
-    else if(ch==="N") blit(SPR.window,px,0); else if(ch==="C") blit(SPR.clock,px,0);
-    else if(ch==="V") blit(SPR.tv,px,0); else if(ch==="Z") blit(z.spr.plaque,px,0);
-    else if(ch==="H") blit(whiteboard(row0[x-1]!=="H",row0[x+1]!=="H",x),px,0);
-    else if(ch==="G") blit(greenscreen(row0[x-1]!=="G",row0[x+1]!=="G"),px,0); }
+  for(let x=1;x<12;x++){ const ch=row0[x], name=WALL_ART[ch];
+    if(name&&!(WIDE_ART.has(ch)&&row0[x-1]===ch)) drawF(name==="plaque"?"plaque_"+z.key:name,x*TILE,0); }
   const ents=[];
-  for(let y=2;y<8;y++) for(let x=1;x<12;x++){ const ch=M[y][x], px=x*TILE, b=(y+1)*TILE;
-    if(ch==="D") ents.push({k:b,d:()=>blitB(SPR.cubicle,px,b)});
-    else if(ch==="d") ents.push({k:b,d:()=>blitB(SPR.sdesk,px,b)});
-    else if(ch==="L") ents.push({k:b,d:()=>blitB(SPR.lectern,px,b)});
-    else if(ch==="e") ents.push({k:b,d:()=>blitB(bench(M[y][x-1]!=="e",M[y][x+1]!=="e"),px,b)});
-    else if(ch==="S"&&M[y][x-1]!=="S") ents.push({k:b,d:()=>blitB(SPR.sofa,px,b)});
-    else if(ch==="R") ents.push({k:b,d:()=>blitB(SPR.rack,px,b)});
-    else if(ch==="K") ents.push({k:b,d:()=>blitB(SPR.camera,px,b)});
-    else if(ch==="Y") ents.push({k:b,d:()=>blitB(z.spr.beanbag,px,b)});
-    else if(ch==="o") ents.push({k:b,d:()=>blitB(SPR.round,px,b)});
-    else if(ch==="P") ents.push({k:b,d:()=>blitB(SPR.plant,px,b)});
-    else if(ch==="T"&&M[y][x-1]!=="T") ents.push({k:b,d:()=>drawTrophyTable(z,px,b)}); }
+  for(let y=2;y<8;y++) for(let x=1;x<12;x++){ const ch=M[y][x], name=FLOOR_ART[ch], px=x*TILE, b=(y+1)*TILE;
+    if((!name&&ch!=="T")||(WIDE_ART.has(ch)&&M[y][x-1]===ch)) continue;
+    ents.push({k:b,d:()=>ch==="T"?drawTrophyTable(z,px,b):drawFB(name,px,b)}); }
   drawNPCs(z,ents);
   z.gems.forEach(g=>{ if(g.got) return; const b=(g.y+1)*TILE; ents.push({k:b-1,d:()=>{
     const bob=Math.round(Math.sin(clock*3+g.x)*2);
     ctx.fillStyle="rgba(0,0,0,.18)"; ctx.fillRect(g.x*TILE+10,b-7,12,3);
     if(g.catch){ /* the one that needs catching: gold, with a steady run of sparkles */
       const x=g.x*TILE, y=g.y*TILE-4+bob, n=(clock*5|0)%4, at=[[26,6],[5,22],[4,5],[27,24]];
-      blit(GOLD_GEM,x,y); ctx.fillStyle=C.gold; at.forEach(([a,c],i)=>{ if(i!==n) ctx.fillRect(x+a-1,y+c-1,2,2); });
+      drawF("gem_gold",x,y); ctx.fillStyle=C.gold; at.forEach(([a,c],i)=>{ if(i!==n) ctx.fillRect(x+a-1,y+c-1,2,2); });
       sparkle(x+at[n][0],y+at[n][1],5); return; }
-    blit(z.spr.gem,g.x*TILE,g.y*TILE-4+bob);
+    drawF("gem_"+z.key,g.x*TILE,g.y*TILE-4+bob);
     if(((clock*2+g.x*.7)|0)%3===0){ ctx.fillStyle="#ffffff"; ctx.fillRect(g.x*TILE+24,g.y*TILE+2+bob,2,6); ctx.fillRect(g.x*TILE+22,g.y*TILE+4+bob,6,2); } }}); });
   heroEntity(ents);
   ents.sort((a,b)=>a.k-b.k).forEach(e=>e.d());
   drawParticles();
 }
 function drawTrophyTable(z,px,b){
-  blitB(z.spr.table,px,b);
+  drawFB("table_"+z.key,px,b);
   const cx=px+48, top=b-40;
   const ready=found(z)===z.gems.length;
   if(ready&&!z.ongoing){ const bob=z.claimed?0:Math.round(Math.sin(clock*4)*2);
     if(!z.claimed){ ctx.globalAlpha=.35+.25*Math.sin(clock*6); ctx.fillStyle=C.goldL; ctx.fillRect(cx-22,top-34+bob,44,36); ctx.globalAlpha=1; }
-    blitB(z.spr.trophy,cx-16,top+14+bob); }
-  else blitB(SPR.stand,cx-16,top+14);
+    drawFB("trophy_"+z.key,cx-16,top+14+bob); }
+  else drawFB("stand",cx-16,top+14);
 }
 
