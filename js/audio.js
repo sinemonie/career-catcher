@@ -25,8 +25,10 @@ const SFX={
   star:[[0,1047,.05,"square"],[.05,1319,.05,"square"],[.1,1568,.05,"square"],[.15,2093,.2,"square"]]
 };
 const SFX_NAMES=Object.keys(SFX), SOUND_KEY="careerCatchers.sound";
-const audio={ on:false, ctx:null, out:null, noise:null, lastTalk:-1 };
-try{ audio.on=window.localStorage.getItem(SOUND_KEY)==="on"; }catch(e){}
+/* mode: "off", "all" (effects and music) or "fx" (effects only). on: any sound at all */
+const SOUND_MODES=["off","all","fx"], SOUND_LABEL={ off:"SOUND OFF", all:"SOUND ON", fx:"FX ONLY" };
+const audio={ mode:"off", on:false, ctx:null, out:null, noise:null, lastTalk:-1 };
+try{ const m=window.localStorage.getItem(SOUND_KEY); audio.mode=m==="on"?"all":SOUND_MODES.includes(m)?m:"off"; audio.on=audio.mode!=="off"; }catch(e){}
 
 /* browsers only allow audio after a gesture, so the context is made (or woken) inside one */
 function wakeAudio(){
@@ -54,10 +56,11 @@ function sfx(name){
 
 const soundBtn=document.createElement("button");
 soundBtn.id="soundBtn"; soundBtn.type="button"; soundBtn.className="native"; soundBtn.title="Sound (M)";
-function paintSoundBtn(){ soundBtn.textContent=audio.on?"SOUND ON":"SOUND OFF"; soundBtn.setAttribute("aria-pressed",String(audio.on)); }
+function paintSoundBtn(){ soundBtn.textContent=SOUND_LABEL[audio.mode]; soundBtn.dataset.on=String(audio.on); }
 function toggleSound(){
-  audio.on=!audio.on; try{ window.localStorage.setItem(SOUND_KEY,audio.on?"on":"off"); }catch(e){}
-  paintSoundBtn(); wakeAudio(); sfx("select"); track("sound_toggled",{on:audio.on});
+  audio.mode=SOUND_MODES[(SOUND_MODES.indexOf(audio.mode)+1)%SOUND_MODES.length]; audio.on=audio.mode!=="off";
+  try{ window.localStorage.setItem(SOUND_KEY,audio.mode); }catch(e){}
+  paintSoundBtn(); wakeAudio(); sfx("select"); track("sound_toggled",{on:audio.on,mode:audio.mode});
 }
 /* after a click or tap, let go of focus so Space and Enter go back to playing the game */
 soundBtn.addEventListener("click",e=>{ toggleSound(); if(e.detail) soundBtn.blur(); });

@@ -7,7 +7,7 @@ function update(dt){
   updateFade(dt); updateDialog(dt); updateRush(dt);
   if(modal.cur&&modal.cur.update&&!dlg.open) modal.cur.update(dt);
   if(state.started) updatePlayer(dt);
-  updateParticles(dt); updateUI();
+  updateParticles(dt); updateUI(); updateMusic();
 }
 function render(){
   ctx.clearRect(0,0,VIEW_W,VIEW_H);

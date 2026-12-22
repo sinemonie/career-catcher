@@ -10,7 +10,7 @@
   font:8px/1.2 'Press Start 2P', ui-monospace, monospace; color:#2B2D2F;
 }
 #soundBtn::before{ content:""; display:inline-block; width:6px; height:6px; margin-right:6px; background:#7d807b; }
-#soundBtn[aria-pressed="true"]::before{ background:#2f8a44; }
+#soundBtn[data-on="true"]::before{ background:#2f8a44; }
 #soundBtn:focus-visible{ outline:2px solid #1d2330; outline-offset:2px; }
 
 /* Career summary: a paper page filling the screen. Sized in em, so it grows with the canvas

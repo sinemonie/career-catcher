@@ -56,7 +56,7 @@ function startCatch(z,gem,done){
   g.finish=clean=>{ if(g.phase!=="play") return; g.clean=!!clean; set("hold"); };
   g.slip=()=>{ sfx("bad"); g.hearts--; g.shake=calmMotion()?0:.25; if(g.hearts<=0) g.finish(false); };
   const start=()=>{ sfx("select"); set("play"); };
-  openModal({
+  openModal({ music:"catch",
     press(b){
       if(b==="start") b="a";
       if(g.phase==="intro"){ if(g.t<CATCH_LOCK) return; if(b==="a") start(); else if(b==="b"){ sfx("back"); end(true); } }
@@ -78,8 +78,8 @@ function startCatch(z,gem,done){
   });
 }
 function drawCatch(g){
-  const th=THEMES[g.z.key], z=g.z;
-  ctx.fillStyle=th.a; ctx.fillRect(0,0,VIEW_W,VIEW_H);
+  const z=g.z;
+  ctx.fillStyle=C.out; ctx.fillRect(0,0,VIEW_W,VIEW_H);
   for(let y=1;y<ROWS;y++) for(let x=0;x<VIEW_COLS;x++) drawF("floor_"+z.key,x*TILE,y*TILE);
   ctx.save(); if(g.shake>0) ctx.translate(Math.floor(g.shake*30)%2?3:-3,0); g.draw(); ctx.restore();
   /* header: title, tries, time as a number and as a bar */
